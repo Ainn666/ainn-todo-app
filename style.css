@@ -1,21 +1,30 @@
 body{
   font-family: Arial, sans-serif;
-  background:#f6f7fb;
+  background:#ffe6f3;
   display:flex;
   justify-content:center;
   margin-top:80px;
 }
 
 .container{
-  width:400px;
+  width:420px;
   background:white;
   padding:25px;
-  border-radius:12px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
 }
 
 h1{
   text-align:center;
+  color:#d10072;
+}
+
+select{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
 }
 
 input{
@@ -29,26 +38,173 @@ ul{
   padding:0;
 }
 
+/* task item */
 li{
   list-style:none;
   padding:10px;
   margin-top:10px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
   border-radius:8px;
+  background:#fff0f7;
+  gap:10px;
+  transition:0.2s;
 }
 
+/* hover effect */
+li:hover{
+  transform:scale(1.02);
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* task text stays centered nicely */
+.taskText{
+  flex:1;
+}
+
+/* completed task */
 .completed span{
   text-decoration: line-through;
   color:gray;
 }
 
+/* delete button */
 button{
   border:none;
-  background:#ff6b6b;
+  background:#ff1493;
   color:white;
-  padding:5px 10px;
+  padding:6px 10px;
   border-radius:6px;
   cursor:pointer;
+}
+
+button:hover{
+  background:#e60073;
+}
+
+/* project label */
+.projectTag{
+  font-size:12px;
+  background:#ffb3d9;
+  padding:3px 6px;
+  border-radius:5px;
+}
+
+/* pink checkbox */
+input[type="checkbox"]{
+  accent-color:#ff1493;
+}
+
+.priorityHigh{
+  border-left:6px solid #ff2e63;
+}
+
+.priorityMedium{
+  border-left:6px solid #ffb400;
+}
+
+.priorityLow{
+  border-left:6px solid #2ecc71;
+}
+
+.dueDate{
+  font-size:12px;
+  color:#666;
+  margin-left:8px;
+}
+
+.filters{
+  margin-top:15px;
+  display:flex;
+  gap:8px;
+}
+
+.filters button{
+  background:#ff1493;
+  border:none;
+  color:white;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.filters button:hover{
+  background:#e60073;
+}
+
+.filters select{
+  border-radius:6px;
+  padding:6px;
+}
+
+.board{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
+
+.column{
+  flex:1;
+  background:#fff0f7;
+  padding:10px;
+  border-radius:10px;
+  min-height:200px;
+}
+
+.column h3{
+  text-align:center;
+  color:#d10072;
+}
+
+.taskCard{
+  background:white;
+  padding:10px;
+  border-radius:8px;
+  margin-top:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  cursor:grab;
+}
+
+.taskCard:hover{
+  transform:scale(1.02);
+}
+
+.taskCard span{
+  display:block;
+}
+
+.topControls{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+#pomodoroTimer{
+  font-weight:bold;
+  color:#d10072;
+}
+
+body.dark-mode{
+  background:#1a1a1a;
+  color:#fff;
+}
+
+body.dark-mode .container{
+  background:#2b2b2b;
+}
+
+body.dark-mode .taskCard{
+  background:#3a3a3a;
+}
+
+body.dark-mode button{
+  background:#ff1493;
+  color:white;
+}
+
+body.dark-mode input, 
+body.dark-mode select{
+  background:#444;
+  color:white;
+  border:1px solid #666;
 }

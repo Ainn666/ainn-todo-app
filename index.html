@@ -1,15 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Ainn Task Today</title>
+  <title>Ainn Todo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<div class="topControls">
+  <button id="darkModeToggle">🌙 Dark Mode</button>
+  <button id="startPomodoro">Start 60m Focus</button>
+  <span id="pomodoroTimer">60:00</span>
+</div>
+
 <div class="container">
 
-<h1>✨ My Tasks</h1>
+<h1>💖 Ainn's Tasks</h1>
+
+<select id="projectSelect">
+  <option value="Personal">Personal</option>
+  <option value="Work">Work</option>
+  <option value="Study">Study</option>
+</select>
+
+<select id="prioritySelect">
+  <option value="Low">Low 🟢</option>
+  <option value="Medium">Medium 🟡</option>
+  <option value="High">High 🔴</option>
+</select>
+
+<input type="date" id="dueDate">
 
 <input 
 type="text" 
@@ -17,9 +37,38 @@ id="taskInput"
 placeholder="Add a task and press Enter"
 />
 
-<ul id="taskList"></ul>
+<div class="filters">
+
+<button onclick="showAll()">All</button>
+<button onclick="showToday()">Today</button>
+
+<select id="projectFilter" onchange="filterProject()">
+<option value="All">All Projects</option>
+<option value="Personal">Personal</option>
+<option value="Work">Work</option>
+<option value="Study">Study</option>
+</select>
+
+
+<div class="board">
+
+<div class="column" id="todo">
+<h3>To Do</h3>
+<div class="taskContainer"></div>
+</div>
+
+<div class="column" id="progress">
+<h3>In Progress</h3>
+<div class="taskContainer"></div>
+</div>
+
+<div class="column" id="done">
+<h3>Done</h3>
+<div class="taskContainer"></div>
+</div>
 
 </div>
+
 
 <script src="script.js"></script>
 
