@@ -1,76 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ainn Todo</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="topControls">
-  <button id="darkModeToggle">🌙 Dark Mode</button>
-  <button id="startPomodoro">Start 60m Focus</button>
-  <span id="pomodoroTimer">60:00</span>
-</div>
 
 <div class="container">
 
-<h1>💖 Ainn's Tasks</h1>
+  <div class="topControls">
+    <button id="darkModeToggle">🌙 Mode</button>
+    <div class="pomodoro-wrapper">
+      <button id="startPomodoro">⏱️ Start 60m Focus</button>
+      <span id="pomodoroTimer">60:00</span>
+    </div>
+  </div>
 
-<select id="projectSelect">
-  <option value="Personal">Personal</option>
-  <option value="Work">Work</option>
-  <option value="Study">Study</option>
-</select>
+  <h1>💖 Ainn's Tasks</h1>
 
-<select id="prioritySelect">
-  <option value="Low">Low 🟢</option>
-  <option value="Medium">Medium 🟡</option>
-  <option value="High">High 🔴</option>
-</select>
+  <div class="input-group">
+    <select id="projectSelect">
+      <option value="Personal">Personal</option>
+      <option value="Work">Work</option>
+      <option value="Study">Study</option>
+    </select>
 
-<input type="date" id="dueDate">
+    <select id="prioritySelect">
+      <option value="Low">Low 🟢</option>
+      <option value="Medium">Medium 🟡</option>
+      <option value="High">High 🔴</option>
+    </select>
 
-<input 
-type="text" 
-id="taskInput" 
-placeholder="Add a task and press Enter"
-/>
+    <input type="date" id="dueDate">
 
-<div class="filters">
+    <input 
+      type="text" 
+      id="taskInput" 
+      placeholder="✨ Type a task and press Enter..."
+    />
+  </div>
 
-<button onclick="showAll()">All</button>
-<button onclick="showToday()">Today</button>
+  <div class="filters">
+    <span class="filter-label">View:</span>
+    <button onclick="showAll()">All Tasks</button>
+    <button onclick="showToday()">📅 Today</button>
+    
+    <select id="projectFilter" onchange="filterProject()">
+      <option value="All">All Projects</option>
+      <option value="Personal">Personal</option>
+      <option value="Work">Work</option>
+      <option value="Study">Study</option>
+    </select>
+  </div>
 
-<select id="projectFilter" onchange="filterProject()">
-<option value="All">All Projects</option>
-<option value="Personal">Personal</option>
-<option value="Work">Work</option>
-<option value="Study">Study</option>
-</select>
+  <div class="board">
+    <div class="column" id="todo">
+      <h3>To Do <span class="count" id="todo-count">(0)</span></h3>
+      <div class="taskContainer"></div>
+    </div>
 
+    <div class="column" id="progress">
+      <h3>In Progress <span class="count" id="progress-count">(0)</span></h3>
+      <div class="taskContainer"></div>
+    </div>
 
-<div class="board">
+    <div class="column" id="done">
+      <h3>Done <span class="count" id="done-count">(0)</span></h3>
+      <div class="taskContainer"></div>
+    </div>
+  </div>
 
-<div class="column" id="todo">
-<h3>To Do</h3>
-<div class="taskContainer"></div>
 </div>
-
-<div class="column" id="progress">
-<h3>In Progress</h3>
-<div class="taskContainer"></div>
-</div>
-
-<div class="column" id="done">
-<h3>Done</h3>
-<div class="taskContainer"></div>
-</div>
-
-</div>
-
 
 <script src="script.js"></script>
-
 </body>
 </html>
